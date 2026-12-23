@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClosetIQ – Smart Digital Wardrobe Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Closet<span>IQ</span></h1>
+    <nav id="nav">
+      <button data-view="wardrobe" class="active">Wardrobe</button>
+      <button data-view="outfits">Outfits</button>
+      <button data-view="planner">Planner</button>
+      <button data-view="insights">Insights</button>
+    </nav>
+    <button id="themeBtn" class="ghost" aria-label="Toggle dark mode">??</button>
+  </header>
+
+  <main>
+    <!-- Wardrobe -->
+    <section id="wardrobe" class="view active">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name or color…">
+        <select id="filterCategory"></select>
+        <select id="filterSeason"></select>
+        <label class="check"><input type="checkbox" id="filterFav"> Favorites</label>
+        <button id="addBtn" class="primary">+ Add item</button>
+      </div>
+      <div id="itemGrid" class="grid"></div>
+    </section>
+
+    <!-- Outfits -->
+    <section id="outfits" class="view">
+      <div class="panel">
+        <h2>Suggest an outfit</h2>
+        <div class="toolbar">
+          <select id="sugOccasion"></select>
+          <select id="sugSeason"></select>
+          <button id="suggestBtn" class="primary">? Suggest</button>
+        </div>
+        <p class="hint">Picks clean clothes and favors those you haven't worn recently.</p>
+      </div>
+      <div class="panel">
+        <h2>Outfit builder</h2>
+        <div id="builder" class="builder"></div>
+        <div id="preview" class="preview"></div>
+        <div class="toolbar">
+          <input id="outfitName" placeholder="Outfit name" maxlength="40">
+          <button id="saveOutfit" class="primary">Save outfit</button>
+        </div>
+      </div>
+      <h2>Saved outfits</h2>
+      <div id="outfitList" class="grid"></div>
+    </section>
+
+    <!-- Planner -->
+    <section id="planner" class="view">
+      <h2>Next 7 days</h2>
+      <div id="week" class="week"></div>
+    </section>
+
+    <!-- Insights -->
+    <section id="insights" class="view">
+      <div id="stats" class="stats"></div>
+      <div class="panel"><h2>Items by category</h2><div id="bars"></div></div>
+      <div class="two">
+        <div class="panel"><h2>Most worn</h2><ul id="mostWorn"></ul></div>
+        <div class="panel"><h2>Never worn</h2><ul id="neverWorn"></ul></div>
+      </div>
+      <div class="toolbar">
+        <button id="exportBtn">Export backup</button>
+        <label class="btn">Import backup<input type="file" id="importFile" accept=".json" hidden></label>
+        <button id="sampleBtn">Load sample items</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="itemDialog">
+    <form id="itemForm">
+      <h2 id="formTitle">Add item</h2>
+      <label>Name <input name="name" required maxlength="40"></label>
+      <div class="two">
+        <label>Category <select name="category"></select></label>
+        <label>Color <input name="color" type="color" value="#4f6df5"></label>
+        <label>Season <select name="season"></select></label>
+        <label>Occasion <select name="occasion"></select></label>
+      </div>
+      <label>Price (?) <input name="price" type="number" min="0" step="1"></label>
+      <label>Photo (optional) <input name="photo" type="file" accept="image/*"></label>
+      <div class="actions">
+        <button type="button" id="cancelBtn">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
